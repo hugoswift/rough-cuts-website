@@ -25,6 +25,8 @@ CLAUDE.md        this file (not published)
 README.md        short human guide (not published)
 docs/            THE WEBSITE: only this folder is published
   index.html     homepage
+  js/nights.js   the list of nights and their sign-up links: the only file to edit when dates change
+  js/dates.js    builds the dates list, main sign-up button and "Next jam" line from nights.js
   CNAME          custom domain: do not edit or delete
 ```
 
@@ -75,3 +77,4 @@ Record agreed decisions here (date, what, who) so both Claudes follow them.
 
 - 2026-11-13: Site published from `docs/`; `main` protected and changed by pull requests only. (Hugo)
 - 2026-11-27: Past nights move out of the upcoming dates into a "Recent nights" list underneath, newest first, so the next night is always seen first. (James)
+- 2026-11-28: Dates list, main sign-up button and "Next jam" line are built from `docs/js/nights.js` and work out past / tonight / open / soon from the date (UK time). Forms close at 7pm on the night. A monthly scheduled Claude task creates next month's Tally form the morning after each night and opens a pull request that only adds its link to `nights.js`; a person approves and merges it. (James)
