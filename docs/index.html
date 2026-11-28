@@ -37,6 +37,8 @@
     if ('scrollRestoration' in history && !location.hash) history.scrollRestoration = 'manual';
   </script>
   <script src="js/main.js" defer></script>
+  <script src="js/nights.js" defer></script>
+  <script src="js/dates.js" defer></script>
   <!-- Visitor counts (GoatCounter: no cookies, so no consent banner needed). Dashboard: roughcutsjam.goatcounter.com -->
   <script data-goatcounter="https://roughcutsjam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -94,9 +96,8 @@
           <p class="tagline">Monthly. Unrehearsed. All levels.</p>
         </div>
         <div class="signup">
-          <!-- Main sign-up button. Each night has its own form: when next month's opens,
-               swap the link here and the date in the note. With no form open, replace both
-               lines with: <p class="soon">Sign-ups open soon.</p> -->
+          <!-- Main sign-up button. Filled in automatically from js/nights.js (whichever night
+               has a sign-up form open). What's written here only shows if JavaScript is off. -->
           <a class="cta" href="https://tally.so/r/Z9aJXz">Sign up to play<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 10h15M11 4l6 6-6 6"></path></svg></a>
           <p class="cta-note">For Thursday 28 January. Signing up gets you a spot in the first 90 minutes. After that it's an open floor: join in when you're ready, or stay and listen.</p>
         </div>
@@ -120,7 +121,9 @@
       </div>
     </section>
 
-    <!-- Dates: listed like a band's tour dates. One <li> per night. Each night has a state,
+    <!-- Dates: listed like a band's tour dates. The upcoming list is now built automatically
+         from js/nights.js: change dates and sign-up links there, not here. The rows below only
+         show if JavaScript is off. Each night has a state,
          set by its class and its button:
            is-open     sign-ups open: main button, links to that night's form
            is-full     form has closed: striped label, open-floor note
@@ -233,13 +236,15 @@
 
       <!-- Recent nights: sits under the upcoming dates so the next night always comes first.
            Newest at the top. When a night has happened, take it out of the list above and
-           add it here using the PAST NIGHT TEMPLATE (in the list above). -->
+           add it here using the PAST NIGHT TEMPLATE (in the list above), with the night's date
+           on the <li>, e.g. <li class="night is-past" data-date="2027-01-28">. Until then the
+           page shows a "line-up and photos coming soon" row for it automatically. -->
       <h3 class="past-h" id="past-title">Recent nights</h3>
       <ol class="nights nights-past" aria-labelledby="past-title">
 
         <li class="yr" aria-hidden="true"><span>2026</span></li>
 
-        <li class="night is-past">
+        <li class="night is-past" data-date="2026-11-26">
           <details>
             <summary class="row">
               <span class="n-no">No. 01</span>
